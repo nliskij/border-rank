@@ -85,4 +85,12 @@ The verifier applies the stored diagonal weights to the factors in each block an
 | (7,7,8) | 277 | [273](border_rank/7x7x8/m778-br273-dg/) | 277 | DG limit |
 | (7,7,9) | 314 | [313](border_rank/7x7x9/m779-br313-sum/) | 313 | 1x7x9 (63) + 6x7x9 (250) |
 
-All three rank columns give upper bounds in characteristic zero. Exact rank comes from the December 2026 [FMM catalogue](https://github.com/sedoglavic/fmm_digest/blob/master/fmm_sota.json). Previous best border rank comes from the July 2026 comparison, including block sums and tensor products of published algorithms. [Smirnov 2013](https://doi.org/10.1134/S0965542513120129) · [Smirnov 2015](https://doi.org/10.1134/S0965542515040168) · [Nazarov and Smirnov 2023](https://doi.org/10.55959/MSU/0137-0782-15-2023-47-2-23-30) · [Smirnov 2014](https://arxiv.org/abs/1412.1687) · [Sedoglavic and Smirnov 2021](https://arxiv.org/abs/2101.12568)
+All three rank columns give upper bounds in characteristic zero. Exact rank comes from the December 2026 [FMM catalogue](https://github.com/sedoglavic/fmm_digest/blob/master/fmm_sota.json).
+
+Previous best border rank comes from the July 2026 comparison of exact algorithms in [Sedoglavic’s FMM catalogue](https://fmm.univ-lille.fr/) and the approximate algorithms cited below, including bounds derived by block sums and tensor products. For example, the previous bound of 313 for (7,7,9) is $14^2 + 54 + 63$, using the 14-term algorithm in Table 4 of Smirnov (2013).
+
+- A. V. Smirnov. The Bilinear Complexity and Practical Algorithms for Matrix Multiplication. _Computational Mathematics and Mathematical Physics_ 53 (2013), 1781–1795. [DOI](https://doi.org/10.1134/S0965542513120129)
+- A. V. Smirnov. A Bilinear Algorithm of Length 22 for Approximate Multiplication of 2×7 and 7×2 Matrices. _Computational Mathematics and Mathematical Physics_ 55 (2015), 541–545. [DOI](https://doi.org/10.1134/S0965542515040168)
+- A. A. Nazarov and A. V. Smirnov. Complexity of Approximate Multiplication of 2×n and n×4 Matrices. _Moscow University Journal, Series 15. Computational Mathematics and Cybernetics_ (2023), no. 2, 23–30. [Journal](https://www.vestnikcmc.ru/en/articles/article/20944/)
+- A. V. Smirnov. The Approximate Bilinear Algorithm of Length 46 for Multiplication of 4×4 Matrices. _arXiv_ (2014). [arXiv:1412.1687](https://arxiv.org/abs/1412.1687)
+- A. Sedoglavic and A. V. Smirnov. The Tensor Rank of 5×5 Matrices Multiplication Is Bounded by 98 and Its Border Rank by 89. _ISSAC_ (2021), 345–351. [arXiv:2101.12568](https://arxiv.org/abs/2101.12568)
