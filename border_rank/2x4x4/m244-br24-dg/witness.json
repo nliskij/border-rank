@@ -1,0 +1,22 @@
+{
+  "schema_version": 2,
+  "kind": "diagonal_limit",
+  "weights": {
+    "A": [
+      0,
+      1
+    ],
+    "B": [
+      7,
+      3,
+      4,
+      0
+    ],
+    "C": [
+      6,
+      2,
+      0,
+      1
+    ]
+  }
+}

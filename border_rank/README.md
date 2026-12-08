@@ -1,0 +1,90 @@
+# Verified border-rank cases
+
+Cases are grouped by the canonical nondecreasing dimension triple.  Each leaf
+directory contains exactly:
+
+- `decomposition.exp` lists the rank-one terms of the family.
+- `witness.json` gives the diagonal weights for the terms, either for the whole family or for each consecutive block.
+
+Run the complete check with:
+
+```text
+python3 verify_border_rank.py .
+```
+
+To verify one pair directly:
+
+```text
+python3 verify_border_rank.py 2x4x5/m245-br29-dg/decomposition.exp 2x4x5/m245-br29-dg/witness.json
+```
+
+To construct the corresponding family as executable SymPy code, pass a leaf case directory to:
+
+```text
+python3 construct_border_decomposition.py 2x4x5/m245-br29-dg -o family.py
+```
+
+The generated script imports SymPy as `sp`, defines `t = sp.Symbol('t')`, and assigns `decomp` directly to a symbolic list of `sp.Matrix` triples. It also includes a coefficientwise verification that the error is `O(t)` and prints the resulting rank and dimensions.
+
+The verifier applies the stored diagonal weights to the factors in each block and sums all terms by tensor coordinate and power of `t`. It checks that the negative powers cancel and the constant tensor equals `Tr(ABC)`.
+
+## Stored bounds
+
+| Size | Exact rank | Our border rank | Previous best border rank | Construction |
+|---|---:|---:|---:|---|
+| (2,3,3) | 15 | [14](2x3x3/m233-br14-dg/) | 14 | DG limit |
+| (2,3,6) | 30 | [28](2x3x6/m236-br28-dg/) | 28 | DG limit |
+| (2,3,7) | 35 | 32 | 32 | 2x3x3 (14) + 2x3x4 (18) |
+| (2,4,4) | 26 | [24](2x4x4/m244-br24-dg/) | 24 | DG limit |
+| (2,4,5) | 32 | [29](2x4x5/m245-br29-dg/) | 30 | DG limit |
+| (2,4,6) | 39 | [36](2x4x6/m246-br36-dg/) | 36 | DG limit |
+| (2,4,7) | 45 | 42 | 42 | 2x4x2 (13) + 2x4x5 (29) |
+| (2,4,8) | 51 | 47 | 48 | 2x4x3 (18) + 2x4x5 (29) |
+| (2,4,9) | 58 | [53](2x4x9/m249-br53-sum/) | 54 | 2x4x4 (24) + 2x4x5 (29) |
+| (2,4,10) | 64 | [58](2x4x10/m2410-br58-sum/) | 60 | 2x4x5 (29) + 2x4x5 (29) |
+| (2,5,5) | 40 | [37](2x5x5/m255-br37-dg/) | 39 | DG limit |
+| (2,5,6) | 47 | [45](2x5x6/m256-br45-dg/) | 46 | DG limit |
+| (2,5,7) | 55 | 52 | 53 | 2x5x3 (23) + 2x5x4 (29) |
+| (2,5,8) | 63 | [58](2x5x8/m258-br58-sum/) | 60 | 2x5x4 (29) + 2x5x4 (29) |
+| (2,5,9) | 72 | [66](2x5x9/m259-br66-sum/) | 69 | 2x5x4 (29) + 2x5x5 (37) |
+| (2,5,10) | 79 | [74](2x5x10/m2510-br74-sum/) | 76 | 2x5x4 (29) + 2x5x6 (45) |
+| (2,6,6) | 56 | 55 | 55 | 2x2x6 (19) + 2x4x6 (36) |
+| (2,6,7) | 66 | [64](2x6x7/m267-br64-sum/) | 64 | 2x6x3 (28) + 2x6x4 (36) |
+| (2,6,8) | 75 | [72](2x6x8/m268-br72-sum/) | 72 | 2x6x4 (36) + 2x6x4 (36) |
+| (2,6,9) | 86 | [81](2x6x9/m269-br81-sum/) | 82 | 2x6x4 (36) + 2x6x5 (45) |
+| (2,7,7) | 76 | 74 | 74 | 2x2x7 (22) + 2x5x7 (52) |
+| (2,7,8) | 88 | 83 | 84 | 2x3x8 (36) + 2x4x8 (47) |
+| (3,3,5) | 36 | [33](3x3x5/m335-br33-dg/) | 34 | DG limit |
+| (3,3,6) | 40 | [39](3x3x6/m336-br39-dg/) | 39 | DG limit |
+| (3,3,7) | 49 | [47](3x3x7/m337-br47-dg/) | 47 | DG limit |
+| (3,3,8) | 55 | [53](3x3x8/m338-br53-sum/) | 53 | 3x3x2 (14) + 3x3x6 (39) |
+| (3,3,9) | 63 | 59 | 59 | 3x3x3 (20) + 3x3x6 (39) |
+| (3,4,4) | 38 | [34](3x4x4/m344-br34-dg/) | 35 | DG limit |
+| (3,4,5) | 47 | [45](3x4x5/m345-br45-dg/) | 45 | DG limit |
+| (3,4,6) | 54 | 52 | 53 | 3x4x2 (18) + 3x4x4 (34) |
+| (3,4,7) | 63 | [61](3x4x7/m347-br61-sum/) | 62 | 3x4x3 (27) + 3x4x4 (34) |
+| (3,4,8) | 73 | [68](3x4x8/m348-br68-sum/) | 70 | 3x4x4 (34) + 3x4x4 (34) |
+| (3,5,5) | 58 | [55](3x5x5/m355-br55-dg/) | 57 | DG limit |
+| (3,5,6) | 68 | [66](3x5x6/m356-br66-sum/) | 67 | 3x5x3 (33) + 3x5x3 (33) |
+| (3,5,7) | 79 | [78](3x5x7/m357-br78-sum/) | 79 | 3x5x3 (33) + 3x5x4 (45) |
+| (3,5,8) | 90 | [88](3x5x8/m358-br88-sum/) | 89 | 3x5x3 (33) + 3x5x5 (55) |
+| (3,6,6) | 80 | [78](3x6x6/m366-br78-dg/) | 78 | DG limit |
+| (3,6,8) | 108 | 104 | 106 | 1x1x2 (2) ⊗ 3x6x4 (52) |
+| (3,7,7) | 111 | [108](3x7x7/m377-br108-sum/) | 109 | 3x3x7 (47) + 3x4x7 (61) |
+| (4,4,4) | 48 | [44](4x4x4/m444-br44-dg/) | 46 | DG limit |
+| (4,4,5) | 61 | [58](4x4x5/m445-br58-sum/) | 59 | 2x4x5 (29) + 2x4x5 (29) |
+| (4,4,6) | 73 | [68](4x4x6/m446-br68-sum/) | 70 | 4x4x2 (24) + 4x4x4 (44) |
+| (4,4,7) | 85 | [78](4x4x7/m447-br78-sum/) | 81 | 4x4x3 (34) + 4x4x4 (44) |
+| (4,5,5) | 76 | [74](4x5x5/m455-br74-dg/) | 75 | DG limit |
+| (4,5,6) | 90 | [87](4x5x6/m456-br87-sum/) | 89 | 4x5x2 (29) + 4x5x4 (58) |
+| (4,5,7) | 104 | [103](4x5x7/m457-br103-sum/) | 104 | 4x5x2 (29) + 4x5x5 (74) |
+| (4,5,8) | 118 | 115 | 118 | 4x2x8 (47) + 4x3x8 (68) |
+| (4,6,6) | 105 | [98](4x6x6/m466-br98-product/) | 98 | 2x2x2 (7) ⊗ 2x3x3 (14) |
+| (4,6,7) | 123 | 120 | 122 | 4x2x7 (42) + 4x4x7 (78) |
+| (6,6,9) | 225 | [196](6x6x9/m669-br196-product/) | 196 | 2x3x3 (14) ⊗ 3x2x3 (14) |
+| (6,7,9) | 264 | [250](6x7x9/m679-br250-sum/) | 250 | 6x1x9 (54) + 6x6x9 (196) |
+| (7,7,7) | 249 | [245](7x7x7/m777-br245-dg/) | 249 | DG limit |
+| (7,7,8) | 277 | [273](7x7x8/m778-br273-dg/) | 277 | DG limit |
+| (7,7,9) | 314 | [313](7x7x9/m779-br313-sum/) | 313 | 1x7x9 (63) + 6x7x9 (250) |
+
+All three rank columns give upper bounds in characteristic zero. Exact rank comes from the December 2026 [FMM catalogue](https://github.com/sedoglavic/fmm_digest/blob/master/fmm_sota.json). Previous best border rank comes from the July 2026 comparison, including block sums and tensor products of published algorithms. [Smirnov 2013](https://doi.org/10.1134/S0965542513120129) · [Smirnov 2015](https://doi.org/10.1134/S0965542515040168) · [Nazarov and Smirnov 2023](https://doi.org/10.55959/MSU/0137-0782-15-2023-47-2-23-30) · [Smirnov 2014](https://arxiv.org/abs/1412.1687) · [Sedoglavic and Smirnov 2021](https://arxiv.org/abs/2101.12568)
