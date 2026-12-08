@@ -1,0 +1,53 @@
+Why each border-rank bound is included
+======================================
+
+The table compares the 22 qualifying dimensions from the 54-size audit of 8 December 2026. The cutoff for new project work is the matmul archive before commit 1c9b000. Every qualifying construction beats the tabulated exact-rank upper bound. Dimensions can be permuted.
+
+Direct DG lifts may tie or improve an earlier achievable upper bound. A composition of DG constructions needs an explicit earlier claim at the best bound found. A mixed construction needs an explicit earlier claim and a strict improvement. A family theorem applies at each dimension in its stated range. The APA companion table counts as an explicit claim.
+
+Dimensions   Ours   Previous   Reason
+------------------------------------
+2×3×3         14         14   Direct lift matches S13.
+2×3×6         28         28   Direct lift matches S13.
+2×4×4         24         24   Direct lift matches NS23.
+2×4×5         29         30   Direct rational lift improves the public NS23 bound. An earlier project lift also attained 29 over Q(√−7).
+2×4×6         36         36   Direct lift matches NS23.
+2×4×8         47         48   The published 18-term 2×3×4 algorithm and our 29-term 2×4×5 lift give 47, below the NS23 bound of 48.
+2×4×9         53         54   Our direct lifts give 24 + 29 = 53, below the NS23 bound of 54.
+2×4×10        58         60   Two copies of our 29-term lift give 58, below the NS23 bound of 60.
+2×5×5         37         37   Direct lift matches the 37-term algorithm in S16.
+2×5×6         45         45   Direct lift matches 45. Use the NS23 30-term 2×4×5 core, the S16 13-term last-row-and-column algorithm, and two scalar products for one extra entry. The mixed 44 from our 29-term core has no explicit prior claim of 45 in the sources checked.
+3×3×5         33         34   Direct lift improves the S13 bound of 34.
+3×3×6         39         39   Direct lift matches S13.
+3×3×7         47         47   Direct lift matches S13.
+3×3×8         53         53   Our 14- and 39-term lifts sum to 53. The APA companion table explicitly lists 53 in its literature comparison column.
+3×4×4         34         35   Direct rational lift improves the S13 bound of 35. An earlier project lift also attained 34 over Q(√41).
+3×4×5         45         45   Direct lift matches 45 = 18 + 27, using 2×3×4 from NS23 and 3×3×4 from S13.
+3×4×7         62         62   Direct lift matches 62 = 27 + 35, from 3×3×4 and 3×4×4 in S13. Our block sum reaches 61. The sources checked derive 62 from smaller algorithms.
+3×5×5         55         56   Direct lift improves 56 = 35 + 3 + 18. Use the S13 3×4×4 algorithm, three scalar products and the 18-term restriction described below.
+3×5×6         66         67   Two copies of our 33-term 3×3×5 lift give 66. The APA companion table records a 67-term certificate for this size.
+3×6×6         78         78   Direct lift matches 78, twice the S13 bound of 39 for 3×3×6.
+4×4×4         44         46   Direct lift improves the S14 bound of 46. An earlier project lift also attained 44 over Q.
+4×4×7         80         80   Direct lift matches the adjusted comparison of 80 described below and improves the unadjusted comparison of 81 = 35 + 46. Our block sum reaches 78. The sources checked derive 80 from partial products.
+
+Restrictions of the 2021 partial product
+---------------------------------------
+
+Use the index order of the first input A, the shared inner dimension, and the output columns in SS21, §4, equations 44–51. All indices below start at one. Discard each rank-one term whose restricted product vanishes as ε tends to zero.
+
+For the 18-term partial product in 3×5×5, retain rows {1,2,4,5}, all inner indices and output columns {2,3,5}. Set A on {1,2,5} × {1,3,4,5} to zero. This restriction of the unadjusted formula has the correct constant coefficient and no poles. Up to transposition the surviving entries form one row and one column of a 5×4 input. The rest of the 5×5 input consists of a 4×4 block and one entry.
+
+For 4×4×7, the whole 55-term transcription needed three adjustments to pass exact coefficient comparison. Number terms consecutively in the order of equations 44–51. In term 5 omit a52 ε³. In term 34 use a54 ε² in place of a54 / ε². In term 52 use b21 in place of b21 / ε. These are adjustments to our transcription of the arXiv HTML.
+
+Retain all rows, inner indices {1,2,3,5} and output columns {1,2,3,5}. Set A on {1,2,3} × {3,5} to zero. The remaining 40 terms give a 5×4 input with a 3×2 zero corner. Two copies cover a 7×4 input by sharing the three middle rows and using complementary pairs of columns in those rows. The two unrestricted pairs of rows cover the top and bottom. This gives 80 over four output columns.
+
+Sources
+-------
+
+FMM exact-rank digest, 1 December 2026. https://github.com/sedoglavic/fmm_digest/blob/master/fmm_sota.json
+S13  Smirnov (2013), Table 1. https://doi.org/10.1134/S0965542513120129
+NS23  Nazarov and Smirnov (2023), the 6n bound for 2×n×4. https://vestnikcmc.ru/articles/article/20944/
+S16  Smirnov (2016), Theorem 2. https://www.researchgate.net/publication/308992223_On_the_Approximate_Bilinear_Algorithms_for_Multiplication_of_N_x_N_and_N_x_2_Matrices
+APA  Companion table to Fast and Stable Arbitrary Precision Approximate Matrix Multiplication. https://github.com/nliskij/border-rank/blob/951100a5ed9c417e0a1417f6df35cdbaf6401a8c/README.md#stored-bounds
+SS21  Sedoglavic and Smirnov (2021), §4. https://arxiv.org/html/2101.12568
+S14  Smirnov (2014), the 46-term algorithm. https://arxiv.org/abs/1412.1687
